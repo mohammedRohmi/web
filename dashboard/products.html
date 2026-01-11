@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Products</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/tables.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2 class="logo">STORE</h2>
+    <a href="index.html">Dashboard</a>
+    <a href="products.html" class="active">Products</a>
+    <a href="categories.html">Categories</a>
+    <a href="customers.html">Customers</a>
+    <a href="alerts.html">Alerts</a>
+</div>
+<div class="topbar">
+  <button class="menu-btn" id="menuBtn" type="button">☰</button>
+  <div>Page Title</div>
+</div>
+<script src="js/app.js"></script>
+
+
+
+
+    <h1>Products</h1>
+
+    <div class="controls">
+        <input type="text" id="search" placeholder="Search product...">
+        <select id="filter">
+            <option value="">All Categories</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Clothing">Clothing</option>
+        </select>
+        <button id="addBtn" type="button">+ Add Product</button>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th style="width:180px;">Actions</th>
+                </tr>
+            </thead>
+            <tbody id="productTable"></tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal -->
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <h3 id="formTitle">Add Product</h3>
+
+        <input type="text" id="name" placeholder="Product Name">
+        <input type="text" id="category" placeholder="Category (e.g. Electronics)">
+        <input type="number" id="price" placeholder="Price">
+
+        <div class="modal-actions">
+            <button class="save-btn" id="saveBtn" type="button">Save</button>
+            <button class="cancel" id="cancelBtn" type="button">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/products.js"></script>
+</body>
+</html>

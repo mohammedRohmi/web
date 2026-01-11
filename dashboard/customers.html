@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Customers</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/tables.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2 class="logo">STORE</h2>
+    <a href="index.html">Dashboard</a>
+    <a href="products.html">Products</a>
+    <a href="categories.html">Categories</a>
+    <a href="customers.html" class="active">Customers</a>
+    <a href="alerts.html">Alerts</a>
+</div>
+
+<div class="main">
+    <!-- Topbar (Responsive) -->
+    <div class="topbar">
+        <button class="menu-btn" id="menuBtn" type="button">☰</button>
+        <div>Customers</div>
+    </div>
+
+    <h1>Customers</h1>
+
+    <!-- Controls -->
+    <div class="controls">
+        <input type="text" id="search" placeholder="Search customer...">
+
+        <select id="filter">
+            <option value="">All Status</option>
+            <option value="Active">Active</option>
+            <option value="Blocked">Blocked</option>
+        </select>
+
+        <button id="addBtn" type="button">+ Add Customer</button>
+    </div>
+
+    <!-- Table -->
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Status</th>
+                    <th style="width:180px;">Actions</th>
+                </tr>
+            </thead>
+            <tbody id="customerTable"></tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal -->
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <h3 id="formTitle">Add Customer</h3>
+
+        <input type="text" id="name" placeholder="Customer Name">
+        <input type="email" id="email" placeholder="Email">
+        <input type="text" id="status" placeholder="Status (Active / Blocked)">
+
+        <div class="modal-actions">
+            <button class="save-btn" id="saveBtn" type="button">Save</button>
+            <button class="cancel" id="cancelBtn" type="button">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/customers.js"></script>
+</body>
+</html>

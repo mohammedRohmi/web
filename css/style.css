@@ -1,0 +1,139 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+:root{
+    --bg: #0f172a;
+    --panel: #020617;
+    --panel2: #1e293b;
+    --text: #fff;
+    --muted: #cbd5f5;
+    --blue: #2563eb;
+    --orange: #f97316;
+    --green: #16a34a;
+    --red: #dc2626;
+}
+
+body {
+    display: flex;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 220px;
+    background: var(--panel);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 12px;
+    margin-bottom: 10px;
+    text-decoration: none;
+    color: var(--muted);
+    border-radius: 6px;
+}
+
+.sidebar a.active,
+.sidebar a:hover {
+    background: var(--panel2);
+    color: var(--text);
+}
+
+/* Main */
+.main {
+    flex: 1;
+    padding: 22px;
+}
+
+/* Topbar (للموبايل وللستايل) */
+.topbar{
+    display: none;
+    align-items: center;
+    gap: 12px;
+    background: var(--panel);
+    padding: 12px 14px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+}
+
+.menu-btn{
+    background: var(--panel2);
+    color: var(--text);
+    border: none;
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Cards */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 14px;
+}
+
+.card {
+    padding: 18px;
+    border-radius: 10px;
+}
+
+.card p {
+    opacity: .85;
+    margin-top: 6px;
+}
+
+.blue { background: var(--blue); }
+.orange { background: var(--orange); }
+.green { background: var(--green); }
+.red { background: var(--red); }
+
+/* Responsive */
+@media (max-width: 1000px){
+    .cards{ grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px){
+    body{
+        display: block;
+    }
+
+    .topbar{
+        display: flex;
+    }
+
+    /* Sidebar off-canvas */
+    .sidebar{
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        transform: translateX(-110%);
+        transition: .25s ease;
+        z-index: 1000;
+        box-shadow: 0 0 0 rgba(0,0,0,0);
+    }
+    .sidebar.open{
+        transform: translateX(0);
+        box-shadow: 0 10px 40px rgba(0,0,0,.45);
+    }
+
+    .main{
+        padding: 14px;
+    }
+
+    .cards{ grid-template-columns: 1fr; }
+}
